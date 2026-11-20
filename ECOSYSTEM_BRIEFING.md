@@ -73,7 +73,7 @@ MATCH_ANALYSIS_PRO (Mirko Tornani — persona/pratica)
 
 | Regola | Motivo |
 |--------|--------|
-| Zero cookie, zero tracking, zero analytics | Dichiarato nel footer. Scelta etica. |
+| Zero cookie, zero tracking pubblicitario (no GA, no Pixel, no Clarity). Unica eccezione: Vercel Web Analytics, cookieless e aggregato | Dichiarato nel footer. Nessun banner necessario. |
 | CSS inline (homepage) | Single-file HTML, nessun stylesheet esterno |
 | Niente JS framework | Vanilla JS solo per smooth scroll |
 | Theseus usa Tailwind CDN + Chart.js CDN | Unica eccezione alle dipendenze esterne |
@@ -142,7 +142,7 @@ Articoli, case study, contenuti che portano traffico organico. Basati su prove r
 
 - [ ] NON cambiare il sistema colori
 - [ ] NON aggiungere font esterni
-- [ ] NON aggiungere cookie/tracking/analytics
+- [ ] NON aggiungere cookie, GA, Meta Pixel, Clarity o altri tracker (ammesso solo Vercel Web Analytics cookieless)
 - [ ] NON trattare Theseus come segreto
 - [ ] NON proporre mockup senza conoscere il codice
 - [ ] NON usare emoji nel sito
