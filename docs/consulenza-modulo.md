@@ -22,9 +22,9 @@ Basta compilare `data-endpoint` con un URL che accetta una POST `multipart/form-
 ```
 
 - Metodo: `POST`, header `Accept: application/json`, corpo `FormData`. Risposta 2xx = ricevuta; qualunque altro esito mostra il fallback `mailto:`.
-- Campi inviati: `nome`, `club_ruolo`, `bisogno` (`verifica-club` · `analisi-video` · `archivio` · `altro`), `video_alto` (`si` · `no` · `non-so`), `contatto`, `urgenza` (`settimana` · `mese` · `esplorazione`), `consenso` (`si`), più `_subject`, `fonte=consulenza` e la trappola antispam `_gotcha` (deve restare vuota: se è piena il browser non invia).
+- Campi inviati: `nome`, `club_ruolo`, `bisogno` (`verifica-club` · `archivio` · `altro`), `video_alto` (`si` · `no` · `non-so`), `contatto`, `urgenza` (`settimana` · `mese` · `esplorazione`), `consenso` (`si`), più `_subject`, `fonte=consulenza` e la trappola antispam `_gotcha` (deve restare vuota: se è piena il browser non invia).
 - Il ramo di uscita è solo lato client: l'endpoint non vedrà mai richieste «archivio + video No» da browser. Se lo si vuole anche lato server, scartare quella combinazione.
-- **Da aggiornare quando si attiva l'endpoint:** il paragrafo Privacy della pagina dice già che, se collegato, i dati transitano dal fornitore del servizio. Se il fornitore è Phobos (servizio terzo), nominarlo lì.
+- **Da aggiornare quando si attiva l'endpoint:** il paragrafo Privacy della pagina dice già che, se collegato, i dati transitano dal fornitore del servizio. Se il fornitore è Phobos (servizio terzo), nominarlo nella riga privacy della pagina **solo quando l'endpoint viene effettivamente attivato**. Finché il modulo va via mail, come oggi, la pagina non deve nominare Phobos.
 - Il controllo lead del mattino può leggere `fonte=consulenza` per distinguere queste richieste dalle altre.
 
 ## Rigenerare i PDF d'esempio

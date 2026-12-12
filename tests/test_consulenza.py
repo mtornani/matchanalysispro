@@ -44,6 +44,20 @@ class ConsulenzaTest(unittest.TestCase):
                        "poi controllo e firmo tutto io"):
             self.assertIn(atteso, html, atteso)
 
+    def test_niente_analisi_video_ne_phobos_in_pagina(self):
+        html = testo(PAGE)
+        corpo = html + testo(ROOT / "assets" / "consulenza.js") + testo(ROOT / "assets" / "consulenza.css")
+        for vietato in ("analisi-video", "analisi partita da video", "analisi video", "phobos"):
+            self.assertNotIn(vietato, corpo.lower(), vietato)
+        # Restano le opzioni previste per il ramo di uscita e per il Pacchetto A.
+        for atteso in ('value="verifica-club"', 'value="archivio"', 'value="altro"'):
+            self.assertIn(atteso, html, atteso)
+
+    def test_prezzo_invariato_su_conflitto(self):
+        html = testo(PAGE)
+        self.assertIn("Il prezzo resta €150 a scheda anche se le fonti confliggono o non bastano a confermare il club", html)
+        self.assertIn("la verifica è il lavoro", html)
+
     def test_modulo_cinque_campi_e_privacy(self):
         html = testo(PAGE)
         for nome in ("nome", "club_ruolo", "bisogno", "video_alto", "contatto", "urgenza", "consenso"):
