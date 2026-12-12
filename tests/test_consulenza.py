@@ -53,6 +53,16 @@ class ConsulenzaTest(unittest.TestCase):
         for atteso in ('value="verifica-club"', 'value="archivio"', 'value="altro"'):
             self.assertIn(atteso, html, atteso)
 
+    def test_endpoint_formspree_e_privacy(self):
+        html = testo(PAGE)
+        self.assertIn('data-endpoint="https://formspree.io/f/xpprpgrr"', html)
+        privacy = html.split('<div class="privacy">', 1)[1].split("</div>", 1)[0]
+        self.assertIn("Formspree", privacy)
+        self.assertNotIn("phobos", privacy.lower())
+        self.assertIn('Accept: "application/json"', testo(ROOT / "assets" / "consulenza.js"))
+        # Senza JavaScript il form ripiega sulla mail.
+        self.assertIn('action="mailto:mirkotornani@gmail.com', html)
+
     def test_prezzo_invariato_su_conflitto(self):
         html = testo(PAGE)
         self.assertIn("Il prezzo resta €150 a scheda anche se le fonti confliggono o non bastano a confermare il club", html)
@@ -62,7 +72,7 @@ class ConsulenzaTest(unittest.TestCase):
         html = testo(PAGE)
         for nome in ("nome", "club_ruolo", "bisogno", "video_alto", "contatto", "urgenza", "consenso"):
             self.assertRegex(html, r'name="%s"' % nome)
-        self.assertIn('data-endpoint=""', html)
+        self.assertIn('data-endpoint="https://formspree.io/f/xpprpgrr"', html)
         self.assertIn("mailto:mirkotornani@gmail.com", html)
         self.assertIn("Privacy", html)
 
