@@ -12,6 +12,8 @@ import build  # noqa: E402
 RELEASE = ROOT / "radar" / "releases" / "2026-10-girone-d" / "release.json"
 VALID_EVIDENCE = ROOT / "tests" / "fixtures" / "evidence_valid.json"
 INVALID_EVIDENCE = ROOT / "tests" / "fixtures" / "evidence_invalid.json"
+# Scheda d'esempio pubblica di ogni uscita riservata -> vetrina in cui può comparire.
+VETRINA_SAMPLES = {"U02-001": "radar/uscita-02/index.html", "U03-001": "radar/uscita-03/index.html"}
 
 
 class RadarTests(unittest.TestCase):
@@ -89,17 +91,22 @@ class RadarTests(unittest.TestCase):
         # Con RADAR_PRIVATE_DIR impostato: rispetto a origin/main nessun file del repo deve
         # citare più volte di prima un nome delle uscite private (i 40 candidati di ottobre sono
         # già pubblici nella tabella dell'Uscita 01: conta l'aggiunta, non la presenza).
-        # Unica eccezione: la scheda d'esempio della vetrina (U02-001).
+        # Uniche eccezioni: la scheda d'esempio di ciascuna vetrina (U02-001, U03-001).
         if build.PRIVATE_DIR is None:
             self.skipTest("RADAR_PRIVATE_DIR non impostato")
         import subprocess
         base = os.environ.get("RADAR_LEAK_BASE", "origin/main")
         names = set()
-        sample = None
+        samples = {}  # nome della scheda d'esempio -> unica vetrina che può citarlo
+        release_ids = set()
         for path in build.private_release_files():
-            picks = json.loads(path.read_text())["picks"]
+            rel_data = json.loads(path.read_text())
+            release_ids.add(rel_data["id"])
+            picks = rel_data["picks"]
             names |= {p["name"] for p in picks}
-            sample = sample or next((p["name"] for p in picks if p["id"] == "U02-001"), None)
+            for p in picks:
+                if p["id"] in VETRINA_SAMPLES:
+                    samples[p["name"]] = VETRINA_SAMPLES[p["id"]]
         self.assertTrue(names)
         files = subprocess.run(
             ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
@@ -113,13 +120,29 @@ class RadarTests(unittest.TestCase):
                 continue
             old = subprocess.run(["git", "show", f"{base}:{rel}"], cwd=ROOT, capture_output=True, text=True, errors="ignore").stdout
             for n in names:
-                if n == sample and rel == "radar/uscita-02/index.html":
+                if samples.get(n) == rel:
                     continue
                 if text.count(n) > old.count(n):
                     leaks.append(f"{rel}: {n}")
         self.assertEqual(leaks, [])
-        # Nessun dato grezzo dell'uscita privata nel repo.
-        self.assertFalse(any("2026-11-girone-d" in rel for rel in files))
+        # Nessun dato grezzo delle uscite private nel repo.
+        for rid in release_ids:
+            self.assertFalse(any(rid in rel for rel in files), rid)
+
+    def test_vetrina_shows_only_its_sample(self):
+        # Ogni vetrina nomina, tra le scelte della sua uscita privata, solo la scheda d'esempio.
+        if build.PRIVATE_DIR is None:
+            self.skipTest("RADAR_PRIVATE_DIR non impostato")
+        for path in build.private_release_files():
+            rel_data = json.loads(path.read_text())
+            picks = rel_data["picks"]
+            sample_ids = [i for i in VETRINA_SAMPLES if any(p["id"] == i for p in picks)]
+            if not sample_ids:
+                continue
+            page = (ROOT / VETRINA_SAMPLES[sample_ids[0]]).read_text()
+            for p in picks:
+                if p["id"] != sample_ids[0]:
+                    self.assertNotIn(p["name"], page, f"{p['name']} nella vetrina {rel_data['id']}")
 
 if __name__ == "__main__":
     unittest.main()

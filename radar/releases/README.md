@@ -9,3 +9,4 @@ Qui stanno solo le uscite pubbliche. Le uscite a pagamento stanno fuori dal repo
 
 L’Uscita 01 è `2026-10-girone-d`.
 L’Uscita 02 (`2026-11-girone-d`) è riservata agli abbonati: nel repo c’è solo la vetrina `radar/uscita-02/`.
+L’Uscita 03 (`2026-12-girone-d`) è riservata agli abbonati: nel repo c’è solo la vetrina `radar/uscita-03/`.
