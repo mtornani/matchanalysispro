@@ -19,7 +19,7 @@ Questo repo è pubblico e GitHub Pages pubblica tutto `main`: qualsiasi file qui
 
 - Un’uscita a pagamento (`"public": false`) **non entra mai** in `radar/releases/`: sta in una cartella privata fuori dal repo, indicata da `RADAR_PRIVATE_DIR` (struttura `releases/YYYY-MM-<ambito>/release.json`, CSV, note).
 - `python3 radar/build.py` fallisce se trova nel repo un’uscita non pubblica. Con `RADAR_PRIVATE_DIR` impostato valida anche le uscite private e scrive il grafo completo in `$RADAR_PRIVATE_DIR/graph/graph.full.json`; `radar/graph/graph.json`, `graph.public.json` e `radar/did/` contengono solo uscite pubbliche.
-- Nel repo può stare solo la **vetrina** dell’uscita (`radar/uscita-NN/index.html`): metodo in breve, numeri, una scheda d’esempio, link a `radar/accesso/`.
+- Nel repo può stare solo la **vetrina** dell’uscita (`radar/uscita-NN/index.html`, e la stessa vetrina in inglese in `en/radar/uscita-NN/index.html`): metodo in breve, numeri, una scheda d’esempio, link all’accesso stagione della stessa lingua.
 - Prima di un merge: `RADAR_PRIVATE_DIR=… python3 -m unittest tests.test_radar` controlla che nessun file aggiunga, rispetto a `origin/main`, nomi delle uscite private (eccetto la scheda d’esempio).
 - Mai fare merge di un ramo che ha avuto i dati privati nella cronologia: ripartire da `main`.
 

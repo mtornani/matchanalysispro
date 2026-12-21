@@ -12,8 +12,11 @@ import build  # noqa: E402
 RELEASE = ROOT / "radar" / "releases" / "2026-10-girone-d" / "release.json"
 VALID_EVIDENCE = ROOT / "tests" / "fixtures" / "evidence_valid.json"
 INVALID_EVIDENCE = ROOT / "tests" / "fixtures" / "evidence_invalid.json"
-# Scheda d'esempio pubblica di ogni uscita riservata -> vetrina in cui può comparire.
-VETRINA_SAMPLES = {"U02-001": "radar/uscita-02/index.html", "U03-001": "radar/uscita-03/index.html"}
+# Scheda d'esempio pubblica di ogni uscita riservata -> vetrine in cui può comparire.
+VETRINA_SAMPLES = {
+    "U02-001": ("radar/uscita-02/index.html", "en/radar/uscita-02/index.html"),
+    "U03-001": ("radar/uscita-03/index.html", "en/radar/uscita-03/index.html"),
+}
 
 
 class RadarTests(unittest.TestCase):
@@ -120,7 +123,8 @@ class RadarTests(unittest.TestCase):
                 continue
             old = subprocess.run(["git", "show", f"{base}:{rel}"], cwd=ROOT, capture_output=True, text=True, errors="ignore").stdout
             for n in names:
-                if samples.get(n) == rel:
+                allowed = samples.get(n)
+                if allowed and rel in allowed:
                     continue
                 if text.count(n) > old.count(n):
                     leaks.append(f"{rel}: {n}")
@@ -139,10 +143,80 @@ class RadarTests(unittest.TestCase):
             sample_ids = [i for i in VETRINA_SAMPLES if any(p["id"] == i for p in picks)]
             if not sample_ids:
                 continue
-            page = (ROOT / VETRINA_SAMPLES[sample_ids[0]]).read_text()
-            for p in picks:
-                if p["id"] != sample_ids[0]:
-                    self.assertNotIn(p["name"], page, f"{p['name']} nella vetrina {rel_data['id']}")
+            for page_rel in VETRINA_SAMPLES[sample_ids[0]]:
+                page = (ROOT / page_rel).read_text()
+                for p in picks:
+                    if p["id"] != sample_ids[0]:
+                        self.assertNotIn(p["name"], page, f"{p['name']} nella vetrina {page_rel}")
+
+    def test_english_vetrine_keep_public_scope(self):
+        landing = (ROOT / "en" / "radar" / "index.html").read_text()
+        releases = landing.split('id="releases"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("(in Italian)", releases)
+        self.assertIn('href="/en/radar/uscita-03/"', releases)
+        self.assertIn('href="/en/radar/uscita-02/"', releases)
+        self.assertNotIn('href="/radar/uscita-', releases)
+        sitemap = (ROOT / "sitemap.xml").read_text()
+        pages = {
+            "03": {
+                "sample": "Alessandro Sassaro",
+                "score": "83.9",
+                "written": "13/12/2026",
+                "numbers": "09/12/2026",
+                "rounds": "15 rounds",
+                "sources": (
+                    "https://www.transfermarkt.it/alessandro-sassaro/leistungsdatendetails/spieler/1075876/saison/2026",
+                    "https://www.castellanzese.com/la-castellanzese-espugna-modena-cittadella-ko-0-1/",
+                    "https://comunicati.lnd.it/storage/comunicati/2026/2027/Interregionale/1796988128_Comunicazioni_alle_societ___variazioni_del_13_12_2026_classifica_emittenti_autorizzate.pdf",
+                ),
+            },
+            "02": {
+                "sample": "Mattia Valmori",
+                "score": "86.2",
+                "written": "11/11/2026",
+                "numbers": "08/11/2026",
+                "rounds": "11 rounds",
+                "sources": (
+                    "https://www.castellanzese.com/a-testa-alta-al-melani-bella-castellanzese-ma-la-pistoiese-fa-4-2/",
+                    "https://www.varesenews.it/2026/10/la-castellanzese-vola-al-terzo-posto-2-0-alla-correggese-con-castelletto-e-chessa/2711791/",
+                    "https://comunicati.lnd.it/storage/comunicati/2026/2027/Interregionale/1793964370_Comunicazioni_alle_societ___variazioni_dell_8_11_2026_convocazioni_classifica_emittenti_autorizzate.pdf",
+                ),
+            },
+        }
+        for n, expect in pages.items():
+            rel = f"en/radar/uscita-{n}/index.html"
+            page = (ROOT / rel).read_text()
+            it = (ROOT / "radar" / f"uscita-{n}" / "index.html").read_text()
+            url = f"https://www.matchanalysispro.online/en/radar/uscita-{n}/"
+            it_url = f"https://www.matchanalysispro.online/radar/uscita-{n}/"
+            self.assertIn('<html lang="en">', page)
+            self.assertIn(f'<link rel="canonical" href="{url}">', page)
+            self.assertIn(f'hreflang="it" href="{it_url}"', page)
+            self.assertIn(f'hreflang="en" href="{url}"', page)
+            self.assertIn('og:locale" content="en_GB"', page)
+            self.assertIn(f'href="/radar/uscita-{n}/" lang="it" hreflang="it">IT</a>', page)
+            self.assertIn('href="/en/radar/access/"', page)
+            self.assertIn('href="/en/radar/#metodo"', page)
+            self.assertNotIn('href="/radar/accesso/"', page)
+            self.assertNotIn('href="/prezzi/"', page)
+            self.assertNotIn('href="/prodotti/"', page)
+            self.assertNotIn("(in Italian)", page)
+            self.assertIn(expect["sample"], page)
+            self.assertIn(expect["score"], page)
+            self.assertIn(expect["written"], page)
+            self.assertIn(expect["numbers"], page)
+            self.assertIn(expect["rounds"], page)
+            for source in expect["sources"]:
+                self.assertIn(source, page)
+                self.assertIn(source, it)
+            self.assertIn(f'href="/en/radar/uscita-{n}/" lang="en" hreflang="en">EN</a>', it)
+            self.assertIn(f'hreflang="en" href="{url}"', it)
+            self.assertIn(url, sitemap)
+            self.assertIn(it_url, sitemap)
+            body = page.split("<body>", 1)[1].lower()
+            for banned in ("agente", "agenti", " bot", "ai agent", "slop"):
+                self.assertNotIn(banned, body, banned)
+
 
 if __name__ == "__main__":
     unittest.main()
