@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non-closing defenders at pass reception: one unconfirmed signal and several failed hypotheses | Mirko Tornani</title><meta name="description" content="Working paper, draft of 26 December 2026, not peer reviewed. Simple physical hypotheses about attacking play, tested from player and ball coordinates. H2a was positive in 7 of 7 matches but missed one of its own promotion criteria. It is not confirmed.">
+<link rel="canonical" href="https://www.matchanalysispro.online/en/research/non-closing-defenders/">
+<meta property="og:title" content="Non-closing defenders at pass reception: one unconfirmed signal and several failed hypotheses | Mirko Tornani"><meta property="og:description" content="Working paper, draft of 26 December 2026, not peer reviewed. Simple physical hypotheses about attacking play, tested from player and ball coordinates. H2a was positive in 7 of 7 matches but missed one of its own promotion criteria. It is not confirmed."><meta property="og:type" content="article"><meta property="og:url" content="https://www.matchanalysispro.online/en/research/non-closing-defenders/"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231f5f4a'/><text x='16' y='22' font-family='Georgia' font-size='15' fill='white' text-anchor='middle'>MT</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Non-closing defenders at pass reception: one unconfirmed signal and several failed hypotheses from raw football tracking coordinates","url":"https://www.matchanalysispro.online/en/research/non-closing-defenders/","inLanguage":"en","datePublished":"2026-12-26","author":{"@id":"https://www.matchanalysispro.online/#mirko","@type":"Person","name":"Mirko Tornani"},"creativeWorkStatus":"Draft, not peer reviewed"}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.paper-wrap{max-width:960px}
+.paper-meta{font:600 13px/1.45 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0 0 28px}
+.paper-meta strong{color:var(--ink);font-weight:600}
+.table-caption{font:600 15px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;margin:28px 0 8px;color:var(--ink)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.paper-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px;line-height:1.45;margin:0}
+.paper-table th,.paper-table td{text-align:left;vertical-align:top;padding:10px 10px;border-top:1px solid var(--line);white-space:normal}
+.paper-table thead th{border-top:0;font:600 12px/1.35 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.paper-table tbody th{font:normal 15px/1.45 Georgia,"Times New Roman",serif;color:var(--ink);text-align:left}
+.paper-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper-table td.find{min-width:16em}
+.paper-cta{margin:8px 0 16px}
+.paper-cta a{font:500 15px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.licences{margin:0 0 16px 22px}
+.licences li{margin-bottom:12px}
+@media(max-width:600px){
+.paper-table{font-size:14px;min-width:720px}
+.paper-table th,.paper-table td{padding:8px 8px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap paper-wrap"><a href="/en/">Mirko Tornani</a><span><a href="/en/method/">Method</a><a href="/en/radar/">Radar</a><a href="/en/about/">About</a><a href="/" lang="it" hreflang="it">IT</a></span></div></header>
+<main><div class="wrap paper-wrap">
+<p class="kicker">Working paper</p>
+<h1>Non-closing defenders at pass reception: one unconfirmed signal and several failed hypotheses from raw football tracking coordinates</h1>
+<p class="paper-meta"><strong>Mirko Tornani</strong> · Working paper, draft of 26 December 2026, not peer reviewed · Contact: <a href="mailto:mirkotornani@gmail.com?subject=Blind%20test%20%E2%80%94%20H2a%20tracking%20protocol">mirkotornani@gmail.com</a></p>
+
+<p><strong>Summary.</strong> We tested simple physical hypotheses about attacking play using player and ball coordinates, with rules written before outcomes were computed. Most did not hold. One, that attacks progress more often when the defenders between ball and goal are on average not closing on the receiver (H2a), was positive in 7 of 7 matches but missed one of its own promotion criteria. It is not confirmed. We report the failures, the data problems and a frozen protocol for a single blind test.</p>
+
+<h2 id="problem">1. Problem and approach</h2>
+<p>Event labels such as "pass", "pressure" or "possession" carry the definitions of whoever produced them, so a hypothesis tested on them partly tests those definitions. We asked what can be said from coordinates alone: x, y of players and ball, plus ball height, team and goalkeeper identity. Time is counted in events rather than seconds: a ball <em>impact</em> is an abrupt change in the ball's horizontal velocity, above that match's own noise level, with a player within 1.5 m and the ball below 2.5 m. Comparisons are made at equal pitch zone and metres gained towards goal, because attacks that are already closer to goal succeed more often whatever the defence does. Definitions, thresholds and pass/fail rules were written, and from the first confirmation test onwards file hashes recorded, before outcomes were computed; from that point each deciding test was run once. The protocols were not deposited in a public registry. No human judged whether a result was right. One early line of work (first three rows of Table 2) did use provider possession and event data; all the others did not.</p>
+
+<h2 id="checks">2. Technical checks on open data</h2>
+<p>Closing speed over 0.48 s and impact detection need a ball measured frame by frame and positions finer than the movements of interest. We checked this before looking at any outcome.</p>
+
+<p class="table-caption" id="table-1">Table 1. Suitability for impact detection and short-window defender speed</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-1">
+<table class="paper-table">
+<thead><tr><th scope="col">Dataset</th><th scope="col">What we found</th><th scope="col">Decision</th></tr></thead>
+<tbody>
+<tr><th scope="row">PFF FC, World Cup 2022 (broadcast video; 3 of 64 matches checked)</th><td class="find">Ball seen, not estimated, in 49.6%, 62.9% and 68.2% of frames (required: 70%). 3, 3 and 6 usable impacts per match (required: 600–2,000). Player within 1.5 m in 20.0%, 18.8% and 20.0% of ball velocity jumps (required: 95%).</td><td>Not used. The low ball visibility is enough to fail; a fault in our script on this format is not excluded as a cause of the low impact counts.</td></tr>
+<tr><th scope="row">SoccerTrack v2 (10 university matches)</th><td class="find">Release notes state that the ball is "interpolated, not measured in every frame", in straight lines between annotated events. Positions are rounded to a 1.05 × 0.68 m grid. Applying that grid to players in the DFL matches recovered 168 of 207 H2a cases, and 51 of the 219 flagged were false.</td><td>Not used. Rejected from its documentation; no match file was opened.</td></tr>
+<tr><th scope="row">DFL / IDSSE (in-stadium optical tracking, 25 fps; 7 matches)</th><td class="find">97–99% of ball velocity jumps have a player within 1.5 m; 818–1,728 impacts per match. This holds after discarding ball jumps above 45 m/s: without that correction, made before outcomes, the check failed.</td><td>Used.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The seven DFL matches (Bundesliga and 2. Bundesliga, 2022/23) were the only open football data we examined that passed. This is not a survey of all sources: the three Metrica Sports sample matches were not opened. The broadcast-derived SkillCorner matches in Table 2 were used only for a test that does not rely on ball impacts. Five of the seven matches involve the same club, Fortuna Düsseldorf.</p>
+
+<h2 id="failed">3. What did not hold</h2>
+<p class="table-caption" id="table-2">Table 2. Hypotheses not supported. Differences in percentage points, 95% intervals from resampling whole matches.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-2">
+<table class="paper-table">
+<thead><tr><th scope="col">Hypothesis</th><th scope="col">Data</th><th scope="col">Cases (with / without)</th><th scope="col">Controlled difference</th><th scope="col">Matches positive</th></tr></thead>
+<tbody>
+<tr><th scope="row">Escape from a crowded area with a gain in open space, exploratory</th><td>10 broadcast matches (SkillCorner)</td><td class="num">225 / 992</td><td class="num">+12.7 (+6.8, +18.4)</td><td class="num">8 of 10</td></tr>
+<tr><th scope="row">– first confirmation</th><td>7 DFL</td><td class="num">167 / 497</td><td class="num">+3.6 (−2.6, +10.2)</td><td class="num">5 of 7</td></tr>
+<tr><th scope="row">– second confirmation</th><td>10 new SkillCorner</td><td class="num">209 / 955</td><td class="num">+3.2 (−2.8, +8.7)</td><td class="num">6 of 10</td></tr>
+<tr><th scope="row">Same idea rebuilt on ball impacts, no provider labels</th><td>7 DFL</td><td class="num">296 / 158</td><td class="num">+1.1 (−5.3, +7.7)</td><td class="num">4 of 7</td></tr>
+<tr><th scope="row">Attacking "swarm": two or more team-mates running at goal at a long forward ball</th><td>7 DFL</td><td class="num">190 / 636</td><td class="num">−1.2 (−4.8, +1.4)</td><td class="num">2 of 7</td></tr>
+<tr><th scope="row">"Lévy" rhythm: short, short, long in a crowded area</th><td>7 DFL</td><td class="num">19 / 807</td><td class="num">not measurable (0 positives)</td><td class="num">–</td></tr>
+<tr><th scope="row">– with swarm</th><td>7 DFL</td><td class="num">7 / 819</td><td class="num">not measurable (0 positives)</td><td class="num">–</td></tr>
+<tr><th scope="row">H1a: at most two defenders in the cone</th><td>7 DFL</td><td class="num">136 / 1,109</td><td class="num">+1.28 (−5.30, +8.07)</td><td class="num">3 of 7</td></tr>
+<tr><th scope="row">H1b: number of defenders in the cone falls by two or more during the pass</th><td>7 DFL</td><td class="num">443 / 551</td><td class="num">−1.50 (−3.85, +1.28)</td><td class="num">3 of 7</td></tr>
+<tr><th scope="row">H2b: defenders in the cone spreading apart</th><td>7 DFL</td><td class="num">360 / 857</td><td class="num">−1.71 (−4.98, +1.92)</td><td class="num">2 of 7</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Outcomes differ by row (shot or controlled ball in the box; ball in the box or goal; impact in the box or goal), so rows should not be compared with each other. The three escape rows control for starting zone and metres gained, the ball-impact row for starting and arrival position, the swarm and cone rows for starting zone, arrival zone and metres gained.</p>
+<p>Two readings matter. First, the +12.7 of the exploratory escape test had passed every written utility criterion, controls included; only new matches showed that it did not carry over. Second, these results do not demonstrate zero effects. The intervals are wide, and an effect of a few points could be missed with seven matches. For the swarm and H1a, the raw advantage (+1.2 and +5.5) largely or wholly disappeared once zone and metres gained were held equal.</p>
+
+<h2 id="h2a">4. The remaining signal: H2a</h2>
+<p><strong>Definition.</strong> Take two consecutive impacts, k and k+1, by different players of the same team, not starting from a stationary ball, with k+1 outside the penalty area and within 55 m of the goal centre. At k+1 the <em>cone</em> contains each outfield defender who is no farther from goal than the ball plus 2 m, and who is within 12 m of the ball–goal segment or within 15 m of the ball. For each, the closing speed is the component towards the ball of the displacement over the 0.48 s before k+1. H2a compares cases where the mean closing speed is ≤ 0 m/s ("non-closing") with cases where it is &gt; 0, given at least two defenders. The outcome is an impact by the same team in the penalty area between k+2 and k+4, or a goal in that window. Controls: 18 starting zones, 18 arrival zones, metres gained (five classes plus a linear term) and number of defenders in the cone. The placebo reassigns closing speeds 1,000 times among cases with the same arrival zone and number of defenders.</p>
+
+<p class="table-caption" id="table-3">Table 3. H2a in football (7 DFL matches, exploratory) and basketball (30 NBA matches)</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-3">
+<table class="paper-table">
+<thead><tr><th scope="col">Analysis</th><th scope="col">Non-closing</th><th scope="col">Closing</th><th scope="col">Raw</th><th scope="col">Controlled (95%)</th><th scope="col">Matches positive</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Football, passes (deciding)</strong></th><td class="num">27/207 (13.0%)</td><td class="num">72/1,010 (7.1%)</td><td class="num">+5.9</td><td class="num"><strong>+5.62 (+2.83, +10.74)</strong></td><td class="num">7 of 7</td></tr>
+<tr><th scope="row">Football, exact arrival position added</th><td class="num">same</td><td class="num">same</td><td class="num">+5.9</td><td class="num">+5.28 (+2.04, +10.73)</td><td class="num">7 of 7</td></tr>
+<tr><th scope="row">Football, all touches</th><td class="num">61/478 (12.8%)</td><td class="num">135/1,616 (8.4%)</td><td class="num">+4.4</td><td class="num">+3.78 (+1.24, +6.37)</td><td class="num">6 of 7</td></tr>
+<tr><th scope="row"><strong>NBA, passes (deciding)</strong></th><td class="num">821/2,428 (33.8%)</td><td class="num">2,671/7,190 (37.1%)</td><td class="num">−3.3</td><td class="num"><strong>+2.54 (+0.22, +4.65)</strong></td><td class="num">22 of 30</td></tr>
+<tr><th scope="row">NBA, exact arrival position added</th><td class="num">same</td><td class="num">same</td><td class="num">−3.3</td><td class="num">+3.03 (+0.69, +5.14)</td><td class="num">23 of 30</td></tr>
+<tr><th scope="row">NBA, ball at the basket only</th><td class="num">680/2,428 (28.0%)</td><td class="num">2,204/7,190 (30.7%)</td><td class="num">−2.6</td><td class="num">+2.92 (+0.47, +5.18)</td><td class="num">19 of 30</td></tr>
+<tr><th scope="row">NBA, entry into the paint only</th><td class="num">296/2,428 (12.2%)</td><td class="num">892/7,190 (12.4%)</td><td class="num">−0.2</td><td class="num">+0.50 (−1.21, +2.26)</td><td class="num">15 of 30</td></tr>
+<tr><th scope="row">NBA, all touches</th><td class="num">5,066/14,394 (35.2%)</td><td class="num">10,419/23,948 (43.5%)</td><td class="num">−8.3</td><td class="num">−3.07 (−4.01, −2.02)</td><td class="num">6 of 30</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Football: not promoted.</strong> H2a met every criterion but one. The true value exceeded 99.0% of placebos, but the placebo mean was +0.57 and the written limit was ±0.50. The excess is 0.07 points; the limit was our own choice and we did not change it afterwards. A likely reason is that the controls included arrival zone and number of defenders but not their combination, so a small part of the estimate, around 0.6 points, may come from there. Other weaknesses: only 27 positive cases; three matches between +8.1 and +15.3 and four between +1.4 and +2.8; four hypotheses tested together without correction; and matches already used in three earlier tests.</p>
+<p><strong>Basketball: promoted by the rule, but not a confirmation.</strong> The same idea, with distances, time window (0.32 s) and promotion threshold (+2.0 points instead of +3.0) set for basketball before outcomes, met all its criteria, some narrowly (22 positive matches against 21 required). The placebo mean was +0.05. Three facts limit its meaning. The effect lies in the ball reaching the basket, which includes missed and three-point shots, not in entries into the paint. This is what one would expect if a receiver who is not closed down simply shoots. It reverses when all touches, including dribbles, are counted. And the raw difference is negative, so the positive sign appears only after the controls. This does not support a general law of invasion games and says nothing new about football.</p>
+
+<h2 id="limits">5. Limits and open invitation</h2>
+<p>H2a is an indication, not a finding. It is an association: the data do not show that non-closing defenders cause the entry. With seven matches, the intervals are probably narrower than they should be. The coordinates are themselves processed by the tracking provider. For the NBA data, the impact threshold (3.0 m/s) and the match-validity rules were revised after the original technical check failed on three matches, before outcomes; 8 of the 40 files downloaded were excluded on those rules and 2 valid ones were not needed. In simulations, the NBA 95% intervals covered the true value 93.5% of the time.</p>
+<p>A second-phase protocol for H2a alone is frozen. It keeps every definition above and makes one change: arrival zone and number of defenders are controlled in combination (zone × defenders). Promotion requires all of: a controlled difference above +3.0 points; a 95% interval entirely above zero; a positive median across matches and at least 70% of matches positive; a placebo mean within ±0.50 with the true value above 97.5% of placebos. It is to be run once. If it fails, the hypothesis is closed. It has not been run, and the change to the controls still has to be implemented and tested on synthetic cases beforehand.</p>
+<p>We found no open dataset of this size that meets the requirements in Section 2. <strong>We invite any club, federation, tracking provider or university laboratory holding 30 or more matches of in-stadium tracking, with an optically measured ball (including height) and unrounded positions, to run it blind.</strong> Thirty is a working minimum, not the result of a power calculation. The data need not leave the holder: the analysis can be run on site and only aggregate tables returned. A negative result would be as useful as a positive one.</p>
+<p class="paper-cta"><a href="mailto:mirkotornani@gmail.com?subject=Blind%20test%20%E2%80%94%20H2a%20tracking%20protocol">Write to run the blind test</a></p>
+
+<h2 id="licences">Data, licences and disclosure</h2>
+<ul class="licences">
+<li><strong>DFL / IDSSE:</strong> Bassek, M., Rein, R., Weber, H. &amp; Memmert, D. (2025). An integrated dataset of spatiotemporal and event data in elite soccer. <em>Scientific Data</em> 12, 195. <a href="https://doi.org/10.1038/s41597-025-04505-y">https://doi.org/10.1038/s41597-025-04505-y</a>. Data owner: Deutsche Fußball Liga (DFL). Licence: CC BY 4.0. We resampled, filtered and derived quantities from the original data.</li>
+<li><strong>SkillCorner Open Data:</strong> A-League 2024/25, MIT licence, <a href="https://github.com/SkillCorner/opendata">https://github.com/SkillCorner/opendata</a>.</li>
+<li><strong>SoccerTrack v2:</strong> Scott, A., Uchida, I., Kuroda, K., Kim, Y. &amp; Fujii, K. (2025). arXiv:2508.01802. Documentation only.</li>
+<li><strong>PFF FC:</strong> 2022 World Cup tracking data, offered free on request. We found no explicit licence text for the dataset. Technical check only; no data reproduced.</li>
+<li><strong>NBA SportVU, 2015/16:</strong> we found no formal licence for the files in circulation. Used privately and non-commercially; only aggregate results are reported, and no raw data are included or linked.</li>
+<li><strong>Disclosure:</strong> code, analyses and text were prepared with the assistance of an AI language model. No external party has replicated these results.</li>
+</ul>
+</div></main>
+<footer><div class="wrap paper-wrap"><span>Mirko Tornani · San Marino</span><a href="mailto:mirkotornani@gmail.com">mirkotornani@gmail.com</a><a href="https://www.linkedin.com/in/mirkotornani">LinkedIn</a><a href="/en/products/">Products</a><a href="/pricing/">Pricing</a></div></footer>
+</body></html>
